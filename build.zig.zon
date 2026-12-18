@@ -5,7 +5,7 @@
     // but I'm including the latest commit (as of now).
     .version = "0.1.0-30c67b5",
     // This is the only Zig version I have tested this with.
-    .minimum_zig_version = "0.16.0",
+    .minimum_zig_version = "0.17.1",
     .dependencies = .{
         .box3d = .{
             .url = "git+https://github.com/erincatto/box3d#30c67b5e6d0a3a66f0f506c69ce9e9e0587e3b7c",

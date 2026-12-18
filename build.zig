@@ -273,9 +273,7 @@ pub fn build(b: *std.Build) void {
 
     const run_cmd = b.addRunArtifact(samples_exe);
     run_cmd.step.dependOn(b.getInstallStep());
-    if (b.args) |args| {
-        run_cmd.addArgs(args);
-    }
+    run_cmd.addPassthruArgs();
     // TODO: don't hardcode prefix
     run_cmd.setCwd(b.path("zig-out"));
 
