@@ -3,6 +3,11 @@ const std = @import("std");
 pub fn build(b: *std.Build) void {
     const target = b.standardTargetOptions(.{});
     const optimize = b.standardOptimizeOption(.{});
+    const double_precision = b.option(
+        bool,
+        "double_precision",
+        "Compile box3d with -DBOX3D_DOUBLE_PRECISION (b3IsDoublePrecision() == true)",
+    ) orelse false;
 
     const box3d_dep = b.dependency("box3d", .{});
 
@@ -14,9 +19,10 @@ pub fn build(b: *std.Build) void {
     box3d_mod.addIncludePath(box3d_dep.path("include"));
     box3d_mod.addCSourceFiles(.{
         .root = box3d_dep.path("src"),
-        .flags = &.{
-            "-std=gnu17",
-        },
+        .flags = if (double_precision)
+            &.{ "-std=gnu17", "-DBOX3D_DOUBLE_PRECISION" }
+        else
+            &.{ "-std=gnu17" },
         .files = &.{
             "aabb.c",
             "arena_allocator.c",
